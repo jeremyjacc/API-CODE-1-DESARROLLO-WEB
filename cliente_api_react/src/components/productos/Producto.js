@@ -1,14 +1,22 @@
 import React from 'react';
 
 const Producto = ({ producto = {} }) => {
-    const { _id, nombre, precio, codigo } = producto;
+    const { _id, nombre, precio, imagen } = producto;
 
     return (
         <li className="producto">
             <div className="info-producto">
                 <p className="nombre">{nombre}</p>
                 <p className="precio">Precio: {precio}</p>
-                {codigo && <p>Código: {codigo}</p>}
+                {
+                    imagen ? (
+                        <img
+                            src={`http://localhost:5000/${imagen}`}
+                            alt={nombre}
+                            width={200}
+                        />
+                    ) : null
+                }
             </div>
             <div className="acciones">
                 <a href="#" className="btn btn-azul">
