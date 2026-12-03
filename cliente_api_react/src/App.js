@@ -7,6 +7,7 @@ import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import Clientes from './components/Clientes/Clientes.js';
 import Pedidos from './components/Pedidos/Pedidos.js';
 import Productos from './components/Productos/Productos.js';
+import NuevoProducto from './components/Productos/NuevoProducto.js';
 function App() {
   return (
     <Router>
@@ -21,6 +22,7 @@ function App() {
               <Route path='/Pedidos' element={<Pedidos />} />
               <Route path='/productos' element={<Productos />} />
               <Route path='/Productos' element={<Productos />} />
+              <Route path='/productos/nuevo' element={<NuevoProducto />} />
             </Routes>
           </main>
 
