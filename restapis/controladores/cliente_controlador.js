@@ -94,3 +94,19 @@ exports.mostrar_cliente_por_id = async (req, res, next) => {
         next(error);
     }
 };
+
+exports.eliminar_cliente = async (req, res, next) => {
+    try {
+        await Clientes.findOneAndDelete({
+            _id: req.params.idCliente
+        })
+        res.json({
+            mensaje: "cliente ha sido eliminado"
+        }) 
+        
+    }
+    catch (error) {
+        console.log("error", error);
+        next(error);
+    }
+}
