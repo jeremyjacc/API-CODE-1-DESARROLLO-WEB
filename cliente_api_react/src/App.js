@@ -9,6 +9,7 @@ import Pedidos from './components/Pedidos/Pedidos.js';
 import Productos from './components/Productos/Productos.js';
 import NuevoProducto from './components/Productos/NuevoProducto.js';
 import NuevoCliente from './components/Clientes/NuevoCliente.js';
+import EditarCliente from './components/Clientes/Editar_Cliente.js';
 function App() {
   return (
     <Router>
@@ -18,13 +19,14 @@ function App() {
           <Navegacion></Navegacion>
           <main className='caja-contenido col-9'>
             <Routes>
-              <Route path='/' element={<Clientes />} />
-              <Route path='/pedidos' element={<Pedidos />} />
-              <Route path='/Pedidos' element={<Pedidos />} />
-              <Route path='/productos' element={<Productos />} />
-              <Route path='/Productos' element={<Productos />} />
-              <Route path='/productos/nuevo' element={<NuevoProducto />} />
-              <Route path='/clientes/nuevo' element={<NuevoCliente />} />
+              <Route exact path='/' element={<Clientes />} />
+              <Route exact path='/pedidos' element={<Pedidos />} />
+              <Route exact path='/Pedidos' element={<Pedidos />} />
+              <Route exact path='/productos' element={<Productos />} />
+              <Route exact path='/Productos' element={<Productos />} />
+              <Route exact path='/productos/nuevo' element={<NuevoProducto />} />
+              <Route exact path='/clientes/nuevo' element={<NuevoCliente />} />
+              <Route exact path='/clientes/editar/:id' element={<EditarCliente />} />
             </Routes>
           </main>
 

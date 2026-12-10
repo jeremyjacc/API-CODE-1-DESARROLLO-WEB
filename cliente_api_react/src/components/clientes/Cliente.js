@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const Cliente = ({ cliente = {} }) => {
     const { _id, nombre, apellido, email, empresa, telefono, imagen } = cliente;
@@ -20,10 +21,10 @@ const Cliente = ({ cliente = {} }) => {
                 }
             </div>
             <div className="acciones">
-                <a href="#" className="btn btn-azul">
+                <Link to={`/clientes/editar/${_id}`} className="btn btn-azul">
                     <i className="fas fa-pen-alt"></i>
                     Editar Cliente
-                </a>
+                </Link>
                 <button type="button" className="btn btn-rojo btn-eliminar">
                     <i className="fas fa-times"></i>
                     Eliminar Cliente

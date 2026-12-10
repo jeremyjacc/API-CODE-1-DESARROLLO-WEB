@@ -81,3 +81,16 @@ exports.actualizar_cliente = async (req, res, next) => {
         next(error);
     }
 };
+
+exports.mostrar_cliente_por_id = async (req, res, next) => {
+    try {
+        const cliente = await Clientes.findById(req.params.idCliente);
+        if (!cliente) {
+            return res.json({ mensaje: "Este cliente no existe" });
+        }
+        res.json(cliente);
+    } catch (error) {
+        console.log("error", error);
+        next(error);
+    }
+};

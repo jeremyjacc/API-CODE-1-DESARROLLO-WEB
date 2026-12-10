@@ -7,6 +7,7 @@ module.exports = function () {
 
     // Rutas de Clientes
     router.get("/clientes", cliente_controlador.mostrar_clientes);
+    router.get("/clientes/:idCliente", cliente_controlador.mostrar_cliente_por_id);
     router.post("/clientes", cliente_controlador.subirArchivo, cliente_controlador.nuevo_cliente);
     router.put("/clientes/:idCliente", cliente_controlador.subirArchivo, cliente_controlador.actualizar_cliente);
 
