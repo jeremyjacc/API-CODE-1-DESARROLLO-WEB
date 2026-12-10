@@ -13,6 +13,7 @@ module.exports = function () {
     // Rutas de Productos
     router.get("/productos", producto_controlador.mostrar_productos);
     router.post("/productos", producto_controlador.subirArchivo, producto_controlador.nuevo_producto);
+    router.put("/productos/:idProducto", producto_controlador.subirArchivo, producto_controlador.actualizar_producto);
 
     // Rutas de Pedidos
     router.post("/pedidos", pedido_controlador.nuevo_pedido);

@@ -1,3 +1,4 @@
+// 
 const Clientes = require("../models/Clientes.js");
 const multer = require("multer");
 const shortid = require("shortid");
@@ -62,17 +63,21 @@ exports.nuevo_cliente = async (req, res, next) => {
 
 exports.actualizar_cliente = async (req, res, next) => {
     try {
-        if (req.file && req.file.filename) {
-            req.body.imagen = req.file.filename;
+        let cliente_anterior = await Clientes.findById(req.params.idCliente);
+        let nuevo_cliente = req.body
+        if (req.file) {
+            nuevo_cliente.imagen = req.file.filename
+        } else {
+            nuevo_cliente.imagen = cliente_anterior.imagen
         }
-        const cliente = await Clientes.findOneAndUpdate(
+        let cliente = await Clientes.findOneAndUpdate(
             { _id: req.params.idCliente },
-            req.body,
+            nuevo_cliente,
             { new: true }
-        );
+        )
         res.json(cliente);
-    } catch (err) {
-        res.send(err);
-        next();
+    } catch (error) {
+        console.log("error", error);
+        next(error);
     }
 };
