@@ -32,6 +32,7 @@ const Productos = () => {
                     <Producto
                         key={producto._id}
                         producto={producto}
+                        consultarAPI={consultarAPI}
                     />
                 ))}
             </ul>

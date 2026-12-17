@@ -50,7 +50,7 @@ exports.nuevo_producto = async (req, res, next) => {
     const nuevoproducto = new Productos(req.body);
 
     try {
-        if (req.file.filename) {
+        if (req.file && req.file.filename) {
             nuevoproducto.imagen = req.file.filename;
         }
         await nuevoproducto.save();
@@ -77,6 +77,33 @@ exports.actualizar_producto = async (req, res, next) => {
         }
         )
         res.json(producto)
+    } catch (error) {
+        console.log("error", error);
+        next(error);
+    }
+};
+
+exports.mostrar_producto_por_id = async (req, res, next) => {
+    try {
+        const producto = await Productos.findById(req.params.idProducto);
+        if (!producto) {
+            return res.json({ mensaje: "Este producto no existe" });
+        }
+        res.json(producto);
+    } catch (error) {
+        console.log("error", error);
+        next(error);
+    }
+};
+
+exports.eliminar_producto = async (req, res, next) => {
+    try {
+        await Productos.findOneAndDelete({
+            _id: req.params.idProducto
+        });
+        res.json({
+            mensaje: "El producto ha sido eliminado"
+        });
     } catch (error) {
         console.log("error", error);
         next(error);
